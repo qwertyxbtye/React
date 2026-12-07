@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root">
+      <div id="parent">
+        <h1 id="child1">Child 1</h1>
+        <h1 id="child2">Child 2</h1>
+      </div>
+    </div>
+  </body>
+  <script>
+    // creating same the above html using javascript
+
+    let h1 = document.createElement(h1);
+    h1.setAttribute("id", "child1");
+    h1.innerText = "Child 1";
+
+    let h2 = document.createElement(h1);
+    h2.setAttribute("id", "child2");
+    h1.innerText = "Child 2";
+
+    let div = document.createElement(div);
+    div.setAttribute("id", "parent");
+    div.appendChild(h1);
+    div.appendChild(h2);
+
+    let root = document.getElementById("root");
+    root.append(div);
+  </script>
+
+  <script>
+    // writing the same html code using React
+
+    let parent = React.createElement(     // returns Js Objects 
+        div,
+        { id: "parent" }, 
+        [
+            React.createElement(h1, { id: 'child1'}, 'CHild 1'),   // sibling elements
+            React.createElement(h1, { id: 'child2'}, 'CHild 2'),
+        ]
+    );
+
+    let root2 = React.createRoot(document.getElementById('root'))
+    root2.render(parent)        // converts js Object into html tag  
+  </script>
+</html>
