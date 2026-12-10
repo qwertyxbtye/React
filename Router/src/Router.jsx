@@ -1,11 +1,13 @@
 import { createBrowserRouter } from "react-router-dom";
 import App from "./App";
-import ABoutPage from "./ABoutPage";
 import ContactPage from "./ContactPage";
 import { ErrorPage } from "./ErrorPage";
 import HomePage from "./HomePage";
 import { LoginPage } from "./LoginPage";
 import { ProductDetails } from "./ProductDetails";
+import { lazy} from "react";
+
+const ABoutPage = lazy(() => import("./ABoutPage"))
 
 const router = createBrowserRouter([
   {
